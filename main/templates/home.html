@@ -1,0 +1,247 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Journal</title>
+    <link rel="stylesheet" href="{%static 'css/home.css'%}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">🥑 Food Journal</a>
+
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#recent">My Journal</a>
+        </div>
+
+        <a href="{%url 'addmeal'%}" class="nav-button">+ Add Meal</a>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <span class="eyebrow">YOUR PERSONAL FOOD DIARY</span>
+
+            <h1>
+                Every meal has
+                <span>a story.</span>
+            </h1>
+
+            <p>
+                Keep track of what you eat, discover your food habits
+                and make every bite count.
+            </p>
+
+            <a href="{%url 'addmeal'%}" class="primary-btn">
+                + Record today's meal
+            </a>
+
+            <div class="hero-note">
+                🌱 Small steps towards healthier habits.
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
+                 alt="Healthy food">
+            <div class="image-caption">
+                ✨ Eat well. Feel well.
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- NUTRITION -->
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR DAILY OVERVIEW</span>
+                <h2>Today's nutrition</h2>
+                <p>Here's what you've eaten today.</p>
+            </div>
+
+            <span class="date">📅 December 14, 2026</span>
+        </div>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-card">
+                <div class="nutrition-icon">🔥</div>
+                <p>Calories</p>
+                <h3>1,850</h3>
+                <small>kcal consumed</small>
+            </div>
+
+            <div class="nutrition-card">
+                <div class="nutrition-icon">🥚</div>
+                <p>Protein</p>
+                <h3>85g</h3>
+                <small>Consumed today</small>
+            </div>
+
+            <div class="nutrition-card">
+                <div class="nutrition-icon">🌾</div>
+                <p>Carbs</p>
+                <h3>210g</h3>
+                <small>Consumed today</small>
+            </div>
+
+            <div class="nutrition-card">
+                <div class="nutrition-icon">🥑</div>
+                <p>Fat</p>
+                <h3>65g</h3>
+                <small>Consumed today</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE YOUR FOOD</span>
+                <h2>Browse categories</h2>
+                <p>Find meals based on your eating routine.</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="#" class="category-card">
+                <span>🍳</span>
+                <h3>Breakfast</h3>
+                <small>Explore meals →</small>
+            </a>
+
+            <a href="#" class="category-card">
+                <span>🥗</span>
+                <h3>Lunch</h3>
+                <small>Explore meals →</small>
+            </a>
+
+            <a href="#" class="category-card">
+                <span>🍲</span>
+                <h3>Dinner</h3>
+                <small>Explore meals →</small>
+            </a>
+
+            <a href="#" class="category-card">
+                <span>🍪</span>
+                <h3>Snacks</h3>
+                <small>Explore meals →</small>
+            </a>
+
+            <a href="#" class="category-card">
+                <span>🥤</span>
+                <h3>Drinks</h3>
+                <small>Explore meals →</small>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT ENTRIES -->
+    <section class="section" id="recent">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR FOOD MEMORIES</span>
+                <h2>Recent entries</h2>
+                <p>A little look at your recent meals.</p>
+            </div>
+
+            <a href="#" class="text-link">View all →</a>
+        </div>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" placeholder="Search your meals...">
+            <button>Search</button>
+        </div>
+
+        <div class="entries-grid">
+
+            <div class="entry-card">
+                <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600"
+                     alt="Breakfast">
+                <div class="entry-details">
+                    <div class="entry-meta">
+                        <span>Breakfast</span>
+                        <small>Today</small>
+                    </div>
+                    <h3>Healthy avocado toast</h3>
+                    <p>A delicious and healthy breakfast.</p>
+                    <strong>🔥 350 kcal</strong>
+                </div>
+            </div>
+
+            <div class="entry-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
+                     alt="Salad">
+                <div class="entry-details">
+                    <div class="entry-meta">
+                        <span>Lunch</span>
+                        <small>Today</small>
+                    </div>
+                    <h3>Fresh garden salad</h3>
+                    <p>Fresh vegetables and healthy greens.</p>
+                    <strong>🔥 420 kcal</strong>
+                </div>
+            </div>
+
+            <div class="entry-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+                     alt="Food bowl">
+                <div class="entry-details">
+                    <div class="entry-meta">
+                        <span>Dinner</span>
+                        <small>Yesterday</small>
+                    </div>
+                    <h3>Healthy veggie bowl</h3>
+                    <p>A nutritious and balanced meal.</p>
+                    <strong>🔥 510 kcal</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM BANNER -->
+    <section class="bottom-banner" id="add-meal">
+
+        <div>
+            <span class="eyebrow">A NEW DAY, A NEW PLATE</span>
+            <h2>What did you eat today?</h2>
+            <p>Don't forget to save your delicious moments.</p>
+        </div>
+
+        <a href="{%url 'addmeal'%}" class="banner-btn">Add a meal +</a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with care, one meal at a time. ♡</p>
+        <p>Food Journal © 2026</p>
+    </footer>
+
+</body>
+</html>
