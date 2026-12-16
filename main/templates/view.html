@@ -1,4 +1,4 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{%static 'css/view.css'%}">
+  <link rel="stylesheet" href="{% static 'css/view.css' %}">
+  <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
   <div class="layout" id="top">
@@ -21,7 +22,7 @@
         <a href="#this-week" class="nav-link">This week</a>
         <a href="#favorites" class="nav-link">Favorites</a>
       </nav>
-{%for food in foods%}
+
       <div class="profile">
         <span class="avatar" aria-hidden="true">M</span>
         <div>
@@ -33,45 +34,55 @@
 
     <main class="feed">
 
-      <section class="feed-head">
+      <section class="feed-head" id="today">
         <h1>Today</h1>
         <p>Wednesday, December 16</p>
       </section>
 
-      <article class="post" id="breakfast">
+      {% for food in foods %}
+      <article class="post" id="food-{{ food.id }}">
         <div class="rail" aria-hidden="true"><span class="dot"></span></div>
         <div class="post-body">
           <header class="post-meta">
             <span class="name">Maya</span>
             <span class="handle">@maya.eats</span>
-            <time datetime="2026-12-16T07:40">7:40 AM</time>
+            <time>{{food.date}}</time>
           </header>
 
-          <p class="kind">{{food.category}}</p>
+          <p class="kind">{{ food.category }}</p>
+          <h2 class="post-title">{{ food.name }}</h2>
 
-          <h2 class="post-title">{{food.name}}</h2>
-          <div class="photo photo-eggs" role="img" aria-label="Placeholder photo of {{food.name}}" style="display: flex;
-            justify-content: center;
-            align-items: center;"><img src="{{ food.image.url }}"
-     alt="{{ food.name }}"
-     style="width: 100%;
-            height: 220px;
-            object-fit: cover;">
-            <span>Photo</span>
+          {% if food.image %}
+          <figure class="photo">
+            <img src="{{ food.image.url }}" alt="{{ food.name }}" loading="lazy">
+
+            <a class="view-full" href="#viewer-{{ food.id }}" aria-label="View full image of {{ food.name }}">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </a>
+          </figure>
+
+          <div class="viewer" id="viewer-{{ food.id }}">
+            <a class="viewer-backdrop" href="#food-{{ food.id }}" aria-label="Close"></a>
+            <figure class="viewer-figure">
+              <img src="{{ food.image.url }}" alt="{{ food.name }}">
+              <figcaption>{{ food.name }}</figcaption>
+            </figure>
+            <a class="viewer-close" href="#food-{{ food.id }}" aria-label="Close full image">Close</a>
           </div>
+          {% endif %}
 
-          <p class="caption">{{food.description}}</p>
-
-
+          <p class="caption">{{ food.description }}</p>
 
           <footer class="stats">
-            <span><strong>{{food.calories}}</strong> kcal</span>
-            <span><strong>{{food.carbs}}</strong> Protein</span>
+            <span><strong>{{ food.calories }}</strong> kcal</span>
+            <span><strong>{{ food.carbs }}</strong> carbs</span>
             <span>2 notes</span>
           </footer>
         </div>
       </article>
+      {% endfor %}
 
-{%endfor%}
+    </main>
+  </div>
 </body>
 </html>

@@ -257,43 +257,124 @@ a {
   max-width: 62ch;
 }
 
-/* ===== Photo placeholders (swap for <img> later) ===== */
+/* ===== Photo: show the full image, like a social feed ===== */
 .photo {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  aspect-ratio: 4 / 3;
+  position: relative;
+  margin: 0.75rem 0 0;
   border-radius: 14px;
-  padding: 0.75rem;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.8rem;
-  font-weight: 500;
   overflow: hidden;
+  background: #0f1310;
+  line-height: 0;
 }
 
-.photo span {
-  background: rgba(0, 0, 0, 0.25);
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: contain;
+  background: #0f1310;
 }
 
-.photo-eggs {
-  background: linear-gradient(135deg, #F3D9A4 0%, #E6A957 55%, #B96A2C 100%);
+/* ===== "View full" button, sits on the image like Facebook ===== */
+.view-full {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: background-color 0.15s ease;
 }
 
-.photo-soup {
-  background: linear-gradient(160deg, #D9B86A 0%, #B98543 50%, #6E4A2A 100%);
+.view-full:hover {
+  background: rgba(0, 0, 0, 0.8);
 }
 
-.photo-mushroom {
-  background: linear-gradient(200deg, #C9B8A0 0%, #8D7A62 55%, #4E4236 100%);
+/* ===== Full-screen viewer (opens when the button is clicked) ===== */
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.92);
 }
 
-.photo-stew {
-  background: linear-gradient(145deg, #E7D5B4 0%, #C4A97C 45%, #A8452E 100%);
+.viewer:target {
+  display: flex;
+}
+
+.viewer-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.viewer-figure {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.viewer-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.viewer-figure figcaption {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.viewer-close:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 /* ===== Tags ===== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 /* ===== Stats (like-style row) ===== */
 .stats {
   display: flex;
@@ -349,10 +430,6 @@ a {
   .feed {
     border: 0;
     max-width: 100%;
-  }
-
-  .feed-head {
-    top: 0;
   }
 }
 

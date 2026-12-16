@@ -2,13 +2,11 @@ from django.shortcuts import render,redirect
 from .models import *
 from django.urls import reverse
 from datetime import datetime, date, time
-# Create your views here.
 
 var = date.today()
 def home(request):
     return render(request,'home.html',{'date' : var})
 def addmeal(request):
-    bobol = False
     if request.method == 'POST':
         data = request.POST
         receipe_name = data.get('name')
