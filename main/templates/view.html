@@ -1,0 +1,77 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{%static 'css/view.css'%}">
+</head>
+<body>
+  <div class="layout" id="top">
+
+    <header class="sidebar">
+      <a class="brand" href="#top">Kitchen Log</a>
+
+      <nav class="nav" aria-label="Journal sections">
+        <a href="#today" class="nav-link">Today</a>
+        <a href="#this-week" class="nav-link">This week</a>
+        <a href="#favorites" class="nav-link">Favorites</a>
+      </nav>
+{%for food in foods%}
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">M</span>
+        <div>
+          <p class="name">Maya</p>
+          <p class="handle">@maya.eats</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="feed">
+
+      <section class="feed-head">
+        <h1>Today</h1>
+        <p>Wednesday, December 16</p>
+      </section>
+
+      <article class="post" id="breakfast">
+        <div class="rail" aria-hidden="true"><span class="dot"></span></div>
+        <div class="post-body">
+          <header class="post-meta">
+            <span class="name">Maya</span>
+            <span class="handle">@maya.eats</span>
+            <time datetime="2026-12-16T07:40">7:40 AM</time>
+          </header>
+
+          <p class="kind">{{food.category}}</p>
+
+          <h2 class="post-title">{{food.name}}</h2>
+          <div class="photo photo-eggs" role="img" aria-label="Placeholder photo of {{food.name}}" style="display: flex;
+            justify-content: center;
+            align-items: center;"><img src="{{ food.image.url }}"
+     alt="{{ food.name }}"
+     style="width: 100%;
+            height: 220px;
+            object-fit: cover;">
+            <span>Photo</span>
+          </div>
+
+          <p class="caption">{{food.description}}</p>
+
+
+
+          <footer class="stats">
+            <span><strong>{{food.calories}}</strong> kcal</span>
+            <span><strong>{{food.carbs}}</strong> Protein</span>
+            <span>2 notes</span>
+          </footer>
+        </div>
+      </article>
+
+{%endfor%}
+</body>
+</html>

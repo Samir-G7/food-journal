@@ -1,11 +1,12 @@
-{%load static%}
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Journal</title>
-    <link rel="stylesheet" href="{%static 'css/home.css'%}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
 </head>
 <body>
 
@@ -19,8 +20,26 @@
             <a href="#recent">My Journal</a>
         </div>
 
-        <a href="{%url 'addmeal'%}" class="nav-button">+ Add Meal</a>
+        <a href="{% url'viewmeal'%}" class="nav-button"> View Meal</a>
     </nav>
+
+
+    <!-- TOP SEARCH BAR -->
+    <section class="top-search">
+        <form class="search-container" action="#" method="GET">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="search"
+                name="q"
+                placeholder="Search your meals, recipes..."
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+    </section>
 
 
     <!-- HERO -->
@@ -39,7 +58,7 @@
                 and make every bite count.
             </p>
 
-            <a href="{%url 'addmeal'%}" class="primary-btn">
+            <a href="{% url 'addmeal' %}" class="primary-btn">
                 + Record today's meal
             </a>
 
@@ -51,6 +70,7 @@
         <div class="hero-image">
             <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
                  alt="Healthy food">
+
             <div class="image-caption">
                 ✨ Eat well. Feel well.
             </div>
@@ -69,7 +89,7 @@
                 <p>Here's what you've eaten today.</p>
             </div>
 
-            <span class="date">📅 December 14, 2026</span>
+            <h1 class="date">{{ date }}</h1>
         </div>
 
         <div class="nutrition-grid">
@@ -144,12 +164,6 @@
                 <small>Explore meals →</small>
             </a>
 
-            <a href="#" class="category-card">
-                <span>🥤</span>
-                <h3>Drinks</h3>
-                <small>Explore meals →</small>
-            </a>
-
         </div>
 
     </section>
@@ -179,11 +193,13 @@
             <div class="entry-card">
                 <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600"
                      alt="Breakfast">
+
                 <div class="entry-details">
                     <div class="entry-meta">
                         <span>Breakfast</span>
                         <small>Today</small>
                     </div>
+
                     <h3>Healthy avocado toast</h3>
                     <p>A delicious and healthy breakfast.</p>
                     <strong>🔥 350 kcal</strong>
@@ -193,11 +209,13 @@
             <div class="entry-card">
                 <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
                      alt="Salad">
+
                 <div class="entry-details">
                     <div class="entry-meta">
                         <span>Lunch</span>
                         <small>Today</small>
                     </div>
+
                     <h3>Fresh garden salad</h3>
                     <p>Fresh vegetables and healthy greens.</p>
                     <strong>🔥 420 kcal</strong>
@@ -207,11 +225,13 @@
             <div class="entry-card">
                 <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
                      alt="Food bowl">
+
                 <div class="entry-details">
                     <div class="entry-meta">
                         <span>Dinner</span>
                         <small>Yesterday</small>
                     </div>
+
                     <h3>Healthy veggie bowl</h3>
                     <p>A nutritious and balanced meal.</p>
                     <strong>🔥 510 kcal</strong>
@@ -232,7 +252,9 @@
             <p>Don't forget to save your delicious moments.</p>
         </div>
 
-        <a href="{%url 'addmeal'%}" class="banner-btn">Add a meal +</a>
+        <a href="{% url 'addmeal' %}" class="banner-btn">
+            Add a meal +
+        </a>
 
     </section>
 

@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 * {
@@ -7,156 +8,145 @@
 }
 
 body {
+    background: #f8f7f1;
+    color: #263c30;
     font-family: 'DM Sans', sans-serif;
-    background: #f8f7f2;
-    color: #293b32;
+    min-height: 100vh;
 }
 
+/* Navbar */
+
 .navbar {
-    height: 75px;
-    padding: 0 8%;
+    height: 80px;
+    padding: 0 9%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: #fff;
-    border-bottom: 1px solid #eaeae3;
+    border-bottom: 1px solid #e9e9df;
 }
 
-.navbar h2 {
-    font-family: 'Playfair Display', serif;
+.logo {
     font-size: 25px;
+    font-weight: 700;
+    color: #244b36;
 }
 
-.navbar h2 span {
-    color: #789779;
+.logo span {
+    color: #8b9e75;
 }
 
-.back-link {
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
     text-decoration: none;
-    color: #607b65;
+    color: #526254;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
-.container {
-    max-width: 800px;
-    margin: 55px auto;
+/* Main */
+
+.page-container {
+    max-width: 650px;
+    margin: 65px auto;
     padding: 0 20px;
 }
 
-.page-heading {
-    margin-bottom: 30px;
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
 .subtitle {
-    color: #829b7e;
+    color: #82936c;
     font-size: 11px;
+    letter-spacing: 3px;
     font-weight: 700;
-    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    color: #244b36;
     margin-bottom: 10px;
 }
 
-.page-heading h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    margin-bottom: 8px;
-}
-
-.page-heading p:last-child {
-    color: #89928a;
+.heading p:last-child {
+    color: #858b7e;
     font-size: 14px;
 }
 
-.meal-form {
+/* Form */
+
+.form-card {
     background: #fff;
-    padding: 35px;
+    padding: 40px;
     border-radius: 15px;
-    border: 1px solid #eeeee8;
-    box-shadow: 0 8px 30px rgba(35, 55, 40, 0.04);
+    border: 1px solid #eaeade;
+    box-shadow: 0 12px 35px rgba(42, 62, 43, 0.05);
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 22px;
-    flex: 1;
+    margin-bottom: 24px;
 }
 
 .form-group label {
-    font-size: 13px;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
     font-weight: 600;
+    color: #344b39;
 }
 
-input, select, textarea {
+input, textarea, select {
     width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #e4e8df;
+    padding: 14px;
+    border: 1px solid #dedfd5;
     border-radius: 8px;
     font-family: inherit;
     font-size: 14px;
-    color: #293b32;
-    background: #fff;
     outline: none;
+    background: #fcfcf9;
+    color: #344b39;
 }
 
-input:focus, select:focus, textarea:focus {
-    border-color: #829b7e;
-    box-shadow: 0 0 0 3px rgba(130, 155, 126, 0.12);
+input:focus, textarea:focus, select:focus {
+    border-color: #708c65;
+    box-shadow: 0 0 0 3px rgba(112, 140, 101, 0.1);
+}
+
+input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
 }
 
 textarea {
     resize: vertical;
 }
 
-.form-row {
-    display: flex;
-    gap: 18px;
-}
+/* Nutrition */
 
-.upload-box {
-    min-height: 130px;
-    border: 2px dashed #dce4d8;
-    border-radius: 10px;
-    background: #fafbf8;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    color: #607b65;
-}
-
-.upload-icon {
-    font-size: 28px;
-}
-
-.upload-box strong {
-    font-size: 13px;
-}
-
-.upload-box small {
-    color: #a0a79e;
-    font-size: 11px;
-}
-
-.nutrition-section {
-    border-top: 1px solid #eeeeea;
+.nutrition-heading {
+    border-top: 1px solid #eaeade;
     padding-top: 25px;
-    margin-top: 10px;
+    margin: 5px 0 25px;
 }
 
-.nutrition-section h3 {
+.nutrition-heading h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    margin-bottom: 6px;
+    font-size: 22px;
+    color: #244b36;
+    margin-bottom: 7px;
 }
 
-.nutrition-section > p {
-    color: #929a91;
+.nutrition-heading p {
+    color: #92988a;
     font-size: 13px;
-    margin-bottom: 22px;
 }
 
 .nutrition-grid {
@@ -165,65 +155,63 @@ textarea {
     gap: 0 18px;
 }
 
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    border-top: 1px solid #eeeeea;
-    padding-top: 25px;
-    margin-top: 10px;
-}
+/* Button */
 
-.cancel-btn, .save-btn {
-    padding: 12px 22px;
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
     border-radius: 8px;
-    font-family: inherit;
-    font-size: 13px;
+    background: #294e37;
+    color: white;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    text-decoration: none;
+    transition: 0.3s;
 }
 
-.cancel-btn {
-    background: #f4f5f0;
-    color: #68766a;
-    border: none;
+button:hover {
+    background: #1c3928;
+    transform: translateY(-2px);
 }
 
-.save-btn {
-    background: #607e62;
-    color: white;
-    border: none;
+.form-note {
+    text-align: center;
+    color: #999d91;
+    font-size: 12px;
+    margin-top: 18px;
 }
 
-.save-btn:hover {
-    background: #4e6b50;
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #92988a;
+    font-size: 12px;
 }
 
-.cancel-btn:hover {
-    background: #e9ece5;
-}
+/* Responsive */
 
 @media (max-width: 600px) {
     .navbar {
-        padding: 0 5%;
+        padding: 0 20px;
     }
 
-    .container {
-        margin: 35px auto;
+    nav {
+        gap: 12px;
     }
 
-    .page-heading h1 {
-        font-size: 30px;
+    nav a {
+        font-size: 12px;
     }
 
-    .meal-form {
-        padding: 22px 18px;
+    .heading h1 {
+        font-size: 35px;
     }
 
-    .form-row {
-        flex-direction: column;
-        gap: 0;
+    .form-card {
+        padding: 25px 20px;
     }
 
     .nutrition-grid {

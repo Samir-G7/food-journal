@@ -1,9 +1,14 @@
 from django.shortcuts import render,redirect
 from .models import *
+from django.urls import reverse
+from datetime import datetime, date, time
 # Create your views here.
+
+var = date.today()
 def home(request):
-    return render(request,'home.html')
+    return render(request,'home.html',{'date' : var})
 def addmeal(request):
+    bobol = False
     if request.method == 'POST':
         data = request.POST
         receipe_name = data.get('name')
@@ -25,7 +30,9 @@ def addmeal(request):
             protein = receipe_protein,
             carbs = receipe_carbs
         )
-        print("Successfull")
-
-        return redirect('/add-meal/')
+        return redirect (reverse('addmeal'))
     return render(request,'addmeal.html')
+def viewmeal(request):
+    queryset = veges.objects.all()
+    context = {'foods' : queryset }
+    return render (request,'view.html',context)

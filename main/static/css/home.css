@@ -78,6 +78,62 @@ a {
 }
 
 
+/* TOP SEARCH BAR */
+
+.top-search {
+    padding: 25px 8% 0;
+}
+
+.search-container {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 8px 10px 8px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(40, 60, 40, 0.03);
+}
+
+.search-icon {
+    font-size: 27px;
+    color: var(--green);
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.search-container input::placeholder {
+    color: #a0a69e;
+}
+
+.search-container button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.search-container button:hover {
+    background: var(--green-dark);
+}
+
+
 /* HERO */
 
 .hero {
@@ -188,7 +244,7 @@ a {
     background: white;
     border: 1px solid var(--border);
     border-radius: 9px;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 
@@ -278,7 +334,7 @@ a {
 }
 
 
-/* SEARCH */
+/* RECENT ENTRIES SEARCH */
 
 .text-link {
     color: var(--green);
@@ -480,6 +536,24 @@ footer {
     .nav-button {
         padding: 10px 12px;
         font-size: 11px;
+    }
+
+    .top-search {
+        padding: 20px 6% 0;
+    }
+
+    .search-container {
+        gap: 8px;
+        padding-left: 12px;
+    }
+
+    .search-container input {
+        font-size: 12px;
+    }
+
+    .search-container button {
+        padding: 11px 14px;
+        font-size: 12px;
     }
 
     .hero {

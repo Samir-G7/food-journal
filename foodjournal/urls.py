@@ -24,7 +24,8 @@ from django.conf import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.home,name = 'home'),
-    path('add-meal/',views.addmeal,name = 'addmeal')
+    path('add-meal/',views.addmeal,name = 'addmeal'),
+    path('view-meal/',views.viewmeal,name='viewmeal'),
 ]
 
 if settings.DEBUG:
